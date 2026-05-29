@@ -13,6 +13,8 @@ describe('App', () => {
         <RouterProvider router={router} />
       </QueryClientProvider>,
     )
-    expect(screen.getByRole('heading', { name: /home/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: /vintage clothing marketplace/i }),
+    ).toBeInTheDocument()
   })
 })

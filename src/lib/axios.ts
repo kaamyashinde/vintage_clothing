@@ -27,5 +27,13 @@ api.interceptors.response.use(
 )
 
 /** Orval mutator — unwraps response data */
-export const customInstance = <T>(config: AxiosRequestConfig): Promise<T> =>
-  api(config).then(({ data }) => data as T)
+export const customInstance = <T>(
+  urlOrConfig: string | AxiosRequestConfig,
+  config?: AxiosRequestConfig | RequestInit,
+): Promise<T> => {
+  const requestConfig: AxiosRequestConfig =
+    typeof urlOrConfig === 'string'
+      ? { url: urlOrConfig, ...(config as AxiosRequestConfig) }
+      : urlOrConfig
+  return api(requestConfig).then(({ data }) => data as T)
+}
